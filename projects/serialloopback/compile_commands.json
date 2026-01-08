@@ -1,0 +1,21 @@
+[
+  {
+    "arguments": [
+      "/usr/bin/avr-gcc",
+      "-c",
+      "-mmcu=atmega328p",
+      "-DF_CPU=16000000UL",
+      "-Os",
+      "-Wall",
+      "-std=gnu11",
+      "-Iinclude",
+      "-mmcu=atmega328p",
+      "-o",
+      "../../build/serialloopback/serialloopback.elf",
+      "src/main.c"
+    ],
+    "directory": "/home/hexcats/makerlab/embedded/avr/projects/serialloopback",
+    "file": "/home/hexcats/makerlab/embedded/avr/projects/serialloopback/src/main.c",
+    "output": "/home/hexcats/makerlab/embedded/avr/build/serialloopback/serialloopback.elf"
+  }
+]

@@ -1,0 +1,131 @@
+############################################
+# Global build artifacts (ALL MCUs)
+############################################
+
+# Central build directory (your chosen policy)
+build/
+
+# Per-project build dirs (just in case)
+**/build/
+**/out/
+**/bin/
+**/dist/
+
+############################################
+# Compiler outputs (embedded)
+############################################
+
+# Object files
+*.o
+*.obj
+
+# Executables / firmware
+*.elf
+*.hex
+*.bin
+*.uf2
+*.map
+
+# Archives
+*.a
+*.lib
+
+############################################
+# Dependency files
+############################################
+
+*.d
+*.dep
+
+############################################
+# Debug / profiling
+############################################
+
+*.lst
+*.sym
+*.dbg
+*.log
+
+############################################
+# Toolchain / IDE noise
+############################################
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# CLion / JetBrains
+.idea/
+cmake-build-*/
+
+# Eclipse
+.project
+.cproject
+.settings/
+
+############################################
+# OS / editor junk
+############################################
+
+# Linux
+*~
+.nfs*
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+desktop.ini
+
+############################################
+# Cache / scratch / legacy
+############################################
+
+cache/
+tmp/
+scratch/
+raw/
+*.bak
+
+############################################
+# ESP32 / ESP-IDF specific
+############################################
+
+sdkconfig
+sdkconfig.old
+sdkconfig.defaults
+managed_components/
+dependencies.lock
+.build/
+idf-build/
+
+############################################
+# Raspberry Pi Pico / CMake
+############################################
+
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+
+############################################
+# Python (ESP-IDF tools etc.)
+############################################
+
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+.venv/
+venv/
+
+############################################
+# Serial logs / captures
+############################################
+
+*.txt
+*.csv
+*.log
+!README*.txt

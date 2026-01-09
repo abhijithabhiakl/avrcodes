@@ -70,6 +70,42 @@ cd projects/<project>
 | `make verify` | Verify flashed firmware |
 | `make upload` | Full build + flash workflow |
 | `make qupload` | Fast build + flash |
+| `make device` | Show connected AVR devices |
+| `make fuse` | Read fuse settings |
+| `make disasm` | Generate disassembly listing |
+| `make debug` | Display build configuration |
+
+## Project Configuration
+
+Each project Makefile includes configurable options at the top:
+
+### BAUD Rate
+```makefile
+BAUD := 9600
+# common baudrates: 9600 19200 38400 57600 115200 250000 500000 1000000
+```
+
+### Library Mode (local vs global)
+```makefile
+LIB_MODE ?= global
+```
+
+- **`LIB_MODE=global`** (default): Uses shared USART library from `common/src/USART.c`
+- **`LIB_MODE=local`**: Uses project-local USART implementation
+
+Override at build time:
+```bash
+make LIB_MODE=local
+```
+
+### Custom Source Files
+
+The Makefile automatically includes:
+- All `.c` files in `src/`
+- Based on `LIB_MODE`, either local or global USART library
+- All headers in `include/`
+
+Add new source files to `src/` and they'll be compiled automatically.
 
 ## Toolchain Configuration (Shared)
 

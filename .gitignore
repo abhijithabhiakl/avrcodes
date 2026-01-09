@@ -25,7 +25,15 @@ build/
 *.bin
 *.uf2
 *.map
-*.idx
+
+
+# Ignore any .cache directory anywhere in the repo
+**/.cache/
+**/.cache/**
+
+# clangd specific (extra safety)
+**/.cache/clangd/
+**/.cache/clangd/**
 
 # Archives
 *.a

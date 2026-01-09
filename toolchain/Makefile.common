@@ -1,29 +1,43 @@
-# -------------------------
-# Hardware
-# -------------------------
+# =================================================
+# Hardware (repo-wide defaults)
+# =================================================
 MCU      := atmega328p
 F_CPU    := 16000000UL
 
-# -------------------------
+# =================================================
 # Toolchain
-# -------------------------
+# =================================================
 CC       := avr-gcc
 OBJCOPY  := avr-objcopy
+OBJDUMP  := avr-objdump
 SIZE     := avr-size
 AVRDUDE  := avrdude
 
-CFLAGS   := -mmcu=$(MCU) -DF_CPU=$(F_CPU) -Os -Wall -std=gnu11 -Iinclude
-LDFLAGS  := -mmcu=$(MCU)
+# =================================================
+# Compiler / linker flags (BASELINE ONLY)
+# =================================================
+# MCU selection must be in both compile & link stages
+TARGET_ARCH := -mmcu=$(MCU)
 
-# -------------------------
-# Programmer
-# -------------------------
+CFLAGS   := $(TARGET_ARCH) -Os -Wall -std=gnu11
+CFLAGS   += -ffunction-sections -fdata-sections
+
+CPPFLAGS := -DF_CPU=$(F_CPU)
+CPPFLAGS += -DBAUD=$(BAUD)
+CPPFLAGS += -Iinclude
+
+LDFLAGS  := $(TARGET_ARCH)
+LDFLAGS  += -Wl,--gc-sections
+
+# =================================================
+# Programmer defaults
+# =================================================
 PROG     := usbasp
 PART     := m328p
 AVRDUDE_OPTS ?=
 
-# -------------------------
+# =================================================
 # Build policy (repo-wide)
-# -------------------------
-# REPO_ROOT MUST be defined by including Makefile
+# =================================================
+# REPO_ROOT must be defined by the including Makefile
 ROOT_BUILD := $(REPO_ROOT)/build

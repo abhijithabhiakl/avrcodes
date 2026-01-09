@@ -25,6 +25,7 @@ build/
 *.bin
 *.uf2
 *.map
+*.idx
 
 # Archives
 *.a

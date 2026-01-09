@@ -116,7 +116,6 @@ idf-build/
 CMakeFiles/
 CMakeCache.txt
 cmake_install.cmake
-Makefile
 
 ############################################
 # Python (ESP-IDF tools etc.)
